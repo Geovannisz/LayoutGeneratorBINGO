@@ -51,6 +51,15 @@ test('GET /health responde ok e mongoConfigured', async () => {
     assert.equal(body.mongoConfigured, true);
 });
 
+test('GET / serve a página visual de status', async () => {
+    const res = await fetch(`${base}/`);
+    assert.equal(res.status, 200);
+    assert.match(res.headers.get('content-type'), /text\/html/);
+    const html = await res.text();
+    assert.match(html, /Layouts BINGO na nuvem/);
+    assert.match(html, /\/api\/layouts/);
+});
+
 test('criar, listar, buscar e apagar um layout', async () => {
     const createRes = await postLayout({ name: 'Grade de teste', config: SAMPLE_CONFIG }, 'segredo-de-teste');
     assert.equal(createRes.status, 201);
