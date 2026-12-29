@@ -20,7 +20,12 @@
     const API_BASE_KEY = 'bingoLayoutsApiBase';
     const API_TOKEN_KEY = 'bingoLayoutsApiToken';
     const FALLBACK_KEY = 'bingoCloudLayoutsFallback';
-    const FETCH_TIMEOUT_MS = 8000;
+    // Backend público dos layouts (Render Free). É só a URL da API,
+    // nenhuma credencial: a senha do Mongo vive só no servidor.
+    // Pode ser trocada via localStorage['bingoLayoutsApiBase'].
+    const DEFAULT_API_BASE = 'https://bingo-layouts-api.onrender.com';
+    // Render Free hiberna: a primeira chamada pode levar ~1 minuto.
+    const FETCH_TIMEOUT_MS = 90000;
 
     function setStatus(message) {
         const el = document.getElementById('cloud-layouts-status');
@@ -30,7 +35,7 @@
 
     function getApiBase() {
         const raw = (localStorage.getItem(API_BASE_KEY) || '').trim();
-        return raw.replace(/\/+$/, '');
+        return (raw || DEFAULT_API_BASE).replace(/\/+$/, '');
     }
 
     /**
