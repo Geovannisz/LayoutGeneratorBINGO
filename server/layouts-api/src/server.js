@@ -7,6 +7,7 @@
  *   MONGODB_URI       string de conexão do Atlas (sem ela, /api/* responde 503)
  *   MONGODB_DB        nome do banco (default: bingo_layouts)
  *   PORT              porta HTTP (default: 3000)
+ *   HOST              interface de escuta (default: todas; use 127.0.0.1 atrás de proxy)
  *   CORS_ORIGIN       origem autorizada do site estático (default: *)
  *   LAYOUTS_API_TOKEN token opcional exigido em POST/DELETE
  *
@@ -33,6 +34,7 @@ const server = createLayoutsServer({
     corsOrigin: process.env.CORS_ORIGIN || '*'
 });
 
-server.listen(port, () => {
-    console.log(`API de layouts ouvindo na porta ${port} (Mongo ${repository ? 'configurado' : 'NÃO configurado'}).`);
+const host = process.env.HOST || undefined;
+server.listen(port, host, () => {
+    console.log(`API de layouts ouvindo em ${host || '0.0.0.0'}:${port} (Mongo ${repository ? 'configurado' : 'NÃO configurado'}).`);
 });
