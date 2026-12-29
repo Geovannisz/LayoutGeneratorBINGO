@@ -740,10 +740,13 @@ button:disabled { opacity: 0.6; cursor: not-allowed; }
     display: flex;
     gap: 10px;
     align-items: center;
+    flex-wrap: wrap;
 }
 
 /* Import/Export Buttons Styling */
 #export-config-btn,
+#cloud-save-btn,
+#cloud-load-btn,
 label.file-input-label[for="import-config-input"] {
     background-color: #f0f0f0;
     color: #2c3e50;
@@ -761,6 +764,8 @@ label.file-input-label[for="import-config-input"] {
 }
 
 #export-config-btn:hover,
+#cloud-save-btn:hover,
+#cloud-load-btn:hover,
 label.file-input-label[for="import-config-input"]:hover {
     background-color: #e0e0e0;
     opacity: 1; /* Ensure hover is not less opaque than base */
@@ -768,6 +773,8 @@ label.file-input-label[for="import-config-input"]:hover {
 
 /* Dark Theme Adjustments for Import/Export Buttons */
 html[data-theme='dark'] #export-config-btn,
+html[data-theme='dark'] #cloud-save-btn,
+html[data-theme='dark'] #cloud-load-btn,
 html[data-theme='dark'] label.file-input-label[for="import-config-input"] {
     background-color: #3a3f44;
     color: #e0e0e0;
@@ -775,6 +782,8 @@ html[data-theme='dark'] label.file-input-label[for="import-config-input"] {
 }
 
 html[data-theme='dark'] #export-config-btn:hover,
+html[data-theme='dark'] #cloud-save-btn:hover,
+html[data-theme='dark'] #cloud-load-btn:hover,
 html[data-theme='dark'] label.file-input-label[for="import-config-input"]:hover {
     background-color: #4b5157;
 }
@@ -787,6 +796,13 @@ label.file-input-label[for="import-config-input"].secondary {
     /* For now, the ID and attribute selectors above should be specific enough */
 }
 
+
+.cloud-layouts-status {
+    margin: 6px 0 0;
+    font-size: 0.85em;
+    color: var(--text-muted-color, #666);
+    min-height: 1em;
+}
 
 /* Rodapé */
 footer { text-align: center; padding: 20px 0; background-color: var(--header-bg-color); color: var(--header-text-color); margin-top: 30px; }

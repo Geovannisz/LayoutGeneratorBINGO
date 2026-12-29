@@ -285,7 +285,10 @@
                                 <i class="fas fa-upload"></i> Importar
                             </label>
                             <input type="file" id="import-config-input" accept=".json" style="display: none;">
+                            <button id="cloud-save-btn" class="secondary" title="Salvar layout na nuvem (MongoDB, opcional)"><i class="fas fa-cloud-upload-alt"></i> Salvar na nuvem</button>
+                            <button id="cloud-load-btn" class="secondary" title="Carregar layout salvo na nuvem (MongoDB, opcional)"><i class="fas fa-cloud-download-alt"></i> Carregar da nuvem</button>
                         </div>
+                        <p id="cloud-layouts-status" class="cloud-layouts-status" aria-live="polite"></p>
                     </div>
                     <div class="visualization">
                         <canvas id="layout-canvas" role="img" aria-label="Visualização do layout de antenas gerado"></canvas>
@@ -712,6 +715,7 @@
     <script src="js/constants.js"></script>
     <script src="js/bingo_layouts.js"></script>
     <script src="js/generator.js"></script>
+    <script src="js/cloud_layouts.js"></script>
     <script src="js/map.js"></script>
     <script src="js/export.js"></script>
     <script src="js/beam_pattern.js"></script>

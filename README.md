@@ -210,6 +210,31 @@ A seção final permite exportar os dados configurados em formatos compatíveis 
 *   Prevenção de navegação para URLs externas
 *   Auto-updater com tratamento de erros
 
+## ☁️ Layouts na nuvem (MongoDB, opcional)
+
+Além de exportar/importar a configuração em arquivo JSON, os botões
+**Salvar na nuvem** e **Carregar da nuvem** (ao lado de Exportar/Importar)
+guardam layouts no MongoDB Atlas, no mesmo formato de configuração.
+
+Como funciona:
+
+*   O site continua estático. Quem fala com o Mongo é uma API mínima e
+    separada em [`server/layouts-api/`](server/layouts-api/README.md)
+    (Node >= 18), que guarda a `MONGODB_URI` em variável de ambiente no
+    servidor. **Nenhuma credencial do Mongo vai para o frontend.**
+*   No navegador, a URL pública da API fica em
+    `localStorage['bingoLayoutsApiBase']` (o botão pede na primeira vez).
+    Se a API tiver token de escrita, ele fica em
+    `localStorage['bingoLayoutsApiToken']`.
+*   **Fallback automático:** se a API não estiver configurada ou estiver
+    fora do ar, salvar/carregar cai para o `localStorage` do navegador,
+    com aviso na tela. Exportar/importar arquivo não muda.
+
+Para ligar: crie o cluster/usuário no Atlas, libere a rede para o servidor
+da API, faça deploy de `server/layouts-api` com `MONGODB_URI` definida e
+configure a URL da API no navegador. Detalhes em
+[`server/layouts-api/README.md`](server/layouts-api/README.md).
+
 ## 📋 Requisitos do Sistema
 
 *   **Navegador**: Moderno com suporte a HTML5 Canvas e JavaScript ES6+
